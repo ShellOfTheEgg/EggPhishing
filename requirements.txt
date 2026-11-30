@@ -1,0 +1,11 @@
+# Unpinned until installed; see README "How to Run" to freeze exact versions.
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch
+torchvision
+transformers
+datasets
+accelerate
+pandas
+scikit-learn
+matplotlib
+jupyter

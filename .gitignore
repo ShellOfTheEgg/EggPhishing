@@ -1,0 +1,16 @@
+# raw data (never commit)
+data/raw/*
+!data/raw/.gitkeep
+
+# model weights
+*.pt
+*.bin
+*.safetensors
+
+# environment and secrets
+venv/
+.env
+kaggle.json
+
+__pycache__/
+.ipynb_checkpoints/
