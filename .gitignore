@@ -1,6 +1,12 @@
 # raw data (never commit)
 data/raw/*
 !data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/split_manifest.*
+
+# local agent config
+.claude/
 
 # model weights
 *.pt

@@ -1,0 +1,137 @@
+{
+  "dataset": "redasers/difraud",
+  "revision": "f8fa04aff083aa22c6878d005b4655e34a4cbd85",
+  "files": [
+    "sms/train.jsonl",
+    "sms/validation.jsonl",
+    "sms/test.jsonl"
+  ],
+  "seed": 42,
+  "grouping": {
+    "method": "link messages with TF-IDF char_wb 3-5 gram cosine >= threshold on normalized text (URLs and numbers masked) or a shared payload (web domain, 5+ digit number); connected components; groups over the size cutoff go to train; per class, the other groups are shuffled and fill test, then val, up to the held-out share of that class; rest train",
+    "threshold": 0.6,
+    "max_held_out_group": 20,
+    "held_out_share_per_class": 0.1,
+    "group_class_rule": "majority label; a tie counts as deceptive",
+    "large_groups_in_train": 11,
+    "large_group_rows": {
+      "non_deceptive": 125,
+      "deceptive": 445
+    },
+    "excluded_domains": [
+      "bit.ly",
+      "fullonsms.com",
+      "gmail.com",
+      "hotmail.com",
+      "indyarocks.com"
+    ],
+    "rows_with_payload": 1144,
+    "groups_total": 4578,
+    "groups_multi_row": 809,
+    "rows_in_multi_row_groups": 2805,
+    "largest_group": 189,
+    "five_largest_groups": [
+      189,
+      73,
+      68,
+      40,
+      33
+    ],
+    "groups_with_both_labels": 5
+  },
+  "splits": {
+    "train": {
+      "rows": 5264,
+      "non_deceptive": 4238,
+      "deceptive": 1026,
+      "deceptive_share": 0.1949,
+      "groups": 3597
+    },
+    "val": {
+      "rows": 656,
+      "non_deceptive": 530,
+      "deceptive": 126,
+      "deceptive_share": 0.1921,
+      "groups": 472
+    },
+    "test": {
+      "rows": 654,
+      "non_deceptive": 532,
+      "deceptive": 122,
+      "deceptive_share": 0.1865,
+      "groups": 509
+    }
+  },
+  "cross_split_cosine": {
+    "val_vs_train": {
+      "max": 0.5965,
+      "median": 0.374,
+      "n_ge_0.5": 102,
+      "n_ge_0.6": 0,
+      "n_ge_0.7": 0,
+      "n_ge_0.8": 0,
+      "n_ge_0.9": 0
+    },
+    "test_vs_train": {
+      "max": 0.5993,
+      "median": 0.3561,
+      "n_ge_0.5": 91,
+      "n_ge_0.6": 0,
+      "n_ge_0.7": 0,
+      "n_ge_0.8": 0,
+      "n_ge_0.9": 0
+    },
+    "test_vs_val": {
+      "max": 0.5997,
+      "median": 0.2421,
+      "n_ge_0.5": 23,
+      "n_ge_0.6": 0,
+      "n_ge_0.7": 0,
+      "n_ge_0.8": 0,
+      "n_ge_0.9": 0
+    }
+  },
+  "cross_split_word_jaccard": {
+    "val_vs_train": {
+      "max": 0.75,
+      "median": 0.2407,
+      "n_ge_0.5": 14,
+      "n_ge_0.6": 3,
+      "n_ge_0.7": 2,
+      "n_ge_0.8": 0,
+      "n_ge_0.9": 0
+    },
+    "test_vs_train": {
+      "max": 0.7,
+      "median": 0.2343,
+      "n_ge_0.5": 18,
+      "n_ge_0.6": 5,
+      "n_ge_0.7": 1,
+      "n_ge_0.8": 0,
+      "n_ge_0.9": 0
+    },
+    "test_vs_val": {
+      "max": 0.6667,
+      "median": 0.1818,
+      "n_ge_0.5": 8,
+      "n_ge_0.6": 2,
+      "n_ge_0.7": 0,
+      "n_ge_0.8": 0,
+      "n_ge_0.9": 0
+    }
+  },
+  "cross_split_loose_payload": {
+    "val_vs_train": {
+      "non_deceptive": 1,
+      "deceptive": 5
+    },
+    "test_vs_train": {
+      "non_deceptive": 2,
+      "deceptive": 5
+    },
+    "test_vs_val": {
+      "non_deceptive": 1,
+      "deceptive": 3
+    }
+  }
+}
